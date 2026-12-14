@@ -32,9 +32,7 @@ Start with [issue 1010](reports/rtl-triage-cv32e40p-1010.pdf). It is three
 pages. It shows a coverage hole taken row by row: two condition rows proven
 unreachable, with the proofs and the anti-vacuity cover that shows they are not
 trivially true; one row found reachable and closed with a directed test; and a
-Limitations section stating what the result does not establish. (The report's
-header and the disposition register still carry the 9 September disposition,
-"Dead code, proven"; the body has the corrected row-by-row result of 24 September.)
+Limitations section stating what the result does not establish.
 
 Then read the [disposition register](reports/disposition-register.pdf) for all
 twenty-two at a glance.
@@ -67,7 +65,7 @@ no data for. Absent data is stated as absent.
 | [#1006](https://github.com/openhwgroup/cv32e40p/issues/1006) | cv32e40p | Duplicate hardware-loop jump guard | Waiver, with a stated software rule | **open, no replies** | [PDF](reports/rtl-triage-cv32e40p-1006.pdf) |
 | [#1007](https://github.com/openhwgroup/cv32e40p/issues/1007) | cv32e40p | Single-step with a stalled decode stage | Dead code, proven | **open, no replies** | [PDF](reports/rtl-triage-cv32e40p-1007.pdf) |
 | [#1009](https://github.com/openhwgroup/cv32e40p/issues/1009) | cv32e40p | Nested hardware-loop end addresses too close together | Waiver, with a stated software rule | **open, no replies** | [PDF](reports/rtl-triage-cv32e40p-1009.pdf) |
-| [#1010](https://github.com/openhwgroup/cv32e40p/issues/1010) | cv32e40p | Debug single-step inside a hardware loop | Rows 2-3 dead code, proven; row 4 reachable, directed test supplied | open; our comment and PRs [#1072](https://github.com/openhwfoundation/cv32e40p/pull/1072), [#1073](https://github.com/openhwfoundation/cv32e40p/pull/1073) (24 Sep 2026), not yet reviewed | [PDF](reports/rtl-triage-cv32e40p-1010.pdf) |
+| [#1010](https://github.com/openhwgroup/cv32e40p/issues/1010) | cv32e40p | Debug single-step inside a hardware loop | Rows 2-3 dead code, proven; row 4 reachable, directed test supplied | open; our comment and PRs [#1072](https://github.com/openhwfoundation/cv32e40p/pull/1072), [#1073](https://github.com/openhwfoundation/cv32e40p/pull/1073) (24 Sep 2026); #1072 merged 3 Nov 2026, #1073 open with changes requested | [PDF](reports/rtl-triage-cv32e40p-1010.pdf) |
 | [#1011](https://github.com/openhwgroup/cv32e40p/issues/1011) | cv32e40p | Debug entry with no recorded cause | Dead code, proven | **open, no replies** | [PDF](reports/rtl-triage-cv32e40p-1011.pdf) |
 | [#1012](https://github.com/openhwgroup/cv32e40p/issues/1012) | cv32e40p | Debug flush with an impossible single cause | Dead code, proven | **open, no replies** | [PDF](reports/rtl-triage-cv32e40p-1012.pdf) |
 | [#1015](https://github.com/openhwgroup/cv32e40p/issues/1015) | cv32e40p | Operand-select combination in the ID stage | Dead code, proven | **open, no replies** | [PDF](reports/rtl-triage-cv32e40p-1015.pdf) |
@@ -95,7 +93,7 @@ The six closed CV32E40X issues were replayed blind against their pre-fix
 revisions and then against the fix, to test the method against known answers.
 Those fixes are the upstream authors' work, not ours.
 
-Upstream state was checked on 17 September 2026 (#1010 updated on 3 October)
+Upstream state was checked on 17 September 2026 (#1010 updated on 14 December)
 and will drift. Apart from #1010, where we posted an issue comment and opened
 PRs #1072 and #1073 on 24 September, none of these reports has been submitted
 upstream. None is endorsed by OpenHW.
@@ -117,7 +115,8 @@ only. Those three are never described as the same thing.
 
 - Not a verification sign-off. Each one is an internal investigation record and
   states on every page that it requires engineering review.
-- Not merged upstream. Nothing here has been accepted by OpenHW.
+- Not accepted upstream as reports. The one related change merged by the
+  maintainers is PR #1072, for #1010.
 - Not a claim that any core is verified. Specific issues were dispositioned
   under specific configurations, named in each report.
 - Not client work. These are public cores and public issues.
